@@ -57,8 +57,12 @@ R_MIN = 0.1                        # m, Livox minimum range: closer returns are 
 def pose(t):
     """Sensor position (3,) arrays and yaw at times t: constant speed V and turn rate W."""
     yaw = W * t
-    x = START[0] + V / W * np.sin(yaw)
-    y = START[1] + V / W * (1 - np.cos(yaw))
+    if abs(W) < 1e-9:                  # straight line: the arc formula below divides by W
+        x = START[0] + V * t           # (W = 0 crashed with ZeroDivisionError, Nov 23)
+        y = np.full_like(t, START[1])
+    else:                              # arc of radius V/W
+        x = START[0] + V / W * np.sin(yaw)
+        y = START[1] + V / W * (1 - np.cos(yaw))
     return np.stack([x, y, np.full_like(t, SENSOR_H)], axis=1), yaw
 
 
