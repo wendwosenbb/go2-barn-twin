@@ -234,3 +234,8 @@ isaac_sim/unit2/lesson6_proof/media/*
 !isaac_sim/unit2/lesson6_proof/media/omniverse_barn_scene.mp4
 # figures made from the third-party Mid-360 pattern (origin of the CSV not stated): local only
 isaac_sim/unit3/lesson1_lidar_theory/figures/**/*_csv.png
+
+# Lesson 2: captures and self-test data are regenerated, not committed
+isaac_sim/unit3/lesson2_rtx_lidar/*.npz
+# check figures are regenerated from the captures (python analyse_frame.py <capture>.npz)
+isaac_sim/unit3/lesson2_rtx_lidar/*_checks.png

@@ -21,6 +21,39 @@
 #
 # Run (laptop, repo venv):  cd isaac_sim/unit3/lesson1_lidar_theory && python beam_model.py
 
+# side note on string formating 
+
+# 1. By default, strings align to the left of the box, leaving empty spaces on the right.
+
+# name1 = "lam"     # 3 characters
+# name2 = "w_short" # 7 characters
+
+# print(f"|{name1:10s}|")
+# print(f"|{name2:10s}|")
+
+
+# |lam·······|   <-- 3 letters + 7 spaces on the right = 10 total
+# |w_short···|   <-- 7 letters + 3 spaces on the right = 10 total
+
+# 2. By default, numbers align to the right of the box, leaving empty spaces on the left.
+
+# num1 = 0.8    # becomes "0.800" (5 characters)
+# num2 = 12.5   # becomes "12.500" (6 characters)
+
+# print(f"|{num1:8.3f}|")
+# print(f"|{num2:8.3f}|")
+
+# |···0.800|   <-- 3 spaces on the left + 5 number characters = 8 total
+# |··12.500|   <-- 2 spaces on the left + 6 number characters = 8 total
+
+# 3. You can force any value to align left, right, or center by putting <, >, or ^ right after the colon:
+# word = "hi"
+
+# print(f"|{word:<6s}|")  # Force LEFT  -> |hi····|
+# print(f"|{word:>6s}|")  # Force RIGHT -> |····hi|
+# print(f"|{word:^6s}|")  # Force CENTER-> |··hi··|
+
+
 import os
 
 import numpy as np
@@ -28,6 +61,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from math import erf, sqrt
+
+# creates a new function (erf_v) 
+# that automatically loops over every number inside a NumPy array 
+# and applies math.erf to each one element-by-element.
 
 erf_v = np.vectorize(erf)      # math.erf takes one number; this applies it to arrays
 
@@ -45,10 +82,37 @@ TRUE = dict(
 
 
 def p_hit(z, zs, sigma):
-    """Gaussian around the true range, renormalised to [0, Z_MAX] (the eta of the book)."""
-    cdf = lambda x: 0.5 * (1 + erf_v((x - zs) / (sigma * sqrt(2))))  # noqa: E731
+    """Gaussian around the true range, renormalised to [0, Z_MAX] (the eta of the book).
+       Models local sensor measurement noise (Probabilistic Robotics, Ch. 6).
+       The standard Gaussian is truncated to [0, Z_MAX] and scaled by `eta`
+       so the shaded area integrates to 1.
+
+      p_hit(z)
+        ^
+        |          .-.
+        |         /   \
+        |        /     \       <-- Gaussian centered at true range `zs`
+        |       /       \          (tails outside [0, Z_MAX] are clipped)
+        +------+----+----+------> z
+        0          zs   Z_MAX
+    """
+    # Cumulative Distribution Function (CDF): integral of gaussian distribution 
+    # defined as lambda function over x. erf_v: gaussian error function over array
+
+    cdf = lambda x: 0.5 * (1 + erf_v((x - zs) / (sigma * sqrt(2))))  
+
+    # Find the total probability mass inside the valid sensor range [0, Z_MAX]
+    # by subtracting the area to the left of 0 from the area to the left of Z_MAX.
+    # Taking the reciprocal (1.0 / area) gives the scaling factor `eta` needed
+    # to stretch the remaining curve so its area equals 1.0.
+
     eta = 1.0 / (cdf(Z_MAX) - cdf(0.0))
+
     g = np.exp(-0.5 * ((z - zs) / sigma) ** 2) / (sigma * sqrt(2 * np.pi))
+
+    # Apply the normalization factor `eta` to all valid readings in [0, Z_MAX];
+    # clip any physically impossible readings outside that range to 0.0.
+
     return np.where((z >= 0) & (z <= Z_MAX), eta * g, 0.0)
 
 
@@ -67,25 +131,71 @@ def p_rand(z):
     return np.where((z >= 0) & (z < Z_MAX), 1.0 / Z_MAX, 0.0)
 
 
-def density(z, zs, p):
-    return (p["w_hit"] * p_hit(z, zs, p["sigma"]) + p["w_short"] * p_short(z, zs, p["lam"])
-            + p["w_max"] * p_max(z) + p["w_rand"] * p_rand(z))
+def density(z, zs, param):
+    return (param["w_hit"] * p_hit(z, zs, param["sigma"]) + param["w_short"] * p_short(z, zs, param["lam"])
+            + param["w_max"] * p_max(z) + param["w_rand"] * p_rand(z))
 
 
 def sample(zs, p, n, rng):
-    """Draw n readings for true ranges zs (array): pick a cause, then draw from it."""
+    """Draw n simulated sensor readings for true map ranges `zs` (mixture sampling).
+
+    Generates synthetic LiDAR/sonar data according to the Beam Range Finder Model
+    (Probabilistic Robotics, Ch. 6) using a two-step hierarchical process:
+
+      Step 1: Roll weighted 4-sided die -> pick failure/measurement mode (`cause`)
+      Step 2: Sample distance `z` from that mode's specific distribution:
+
+        cause 0 (w_hit)   : Normal(zs, sigma) clipped to [0, Z_MAX]
+        cause 1 (w_short) : Truncated Exponential on [0, zs] (via inverse-CDF)
+        cause 2 (w_max)   : Point mass at Z_MAX (missed reflection)
+        cause 3 (w_rand)  : Uniform(0, Z_MAX) (unexplained noise)
+    """
+    # 1. For each of the `n` beams, randomly choose one of the 4 measurement causes
+    #    (0=hit, 1=short, 2=max, 3=rand) weighted by their probabilities `w_*`.
+    # rng.choice is python random number generator. 
+    # 4 (What to pick from):
+    # When you pass a single integer 4, NumPy treats it like range(4)—meaning the choices are [0, 1, 2, 3].
+    # size=n (How many times to pick):
+    # It repeats this random draw n times (20,000 times) and returns a 1D NumPy array of length n
+    # p=[...] (The weighted probabilities):
+    # Instead of picking 0, 1, 2, 3 equally (25% each), p assigns a custom weight to each choice (the weights must add up to 1.0). 
     cause = rng.choice(4, size=n, p=[p["w_hit"], p["w_short"], p["w_max"], p["w_rand"]])
+
+    # Pre-allocate an uninitialized array to store the `n` simulated sensor readings.
     z = np.empty(n)
+
+    # --- Cause 0: Expected hit (Gaussian noise around true distance `zs`) ---
+    # Create a boolean mask selecting all beams where cause == 0.
     m = cause == 0
+    # Draw normal random numbers around `zs[m]` and clamp them within [0, Z_MAX].
+    # It is drawing random numbers according to a Gaussian (normal) distribution, 
+    # where each beam's draw is centered at its own true distance 
+
     z[m] = np.clip(rng.normal(zs[m], p["sigma"]), 0, Z_MAX)
-    m = cause == 1                        # inverse-CDF sampling of the truncated exponential
+
+    # --- Cause 1: Unexpected short obstacle (Truncated Exponential in [0, zs]) ---
+    # NumPy has no built-in truncated exponential sampler, so we use Inverse-CDF sampling:
+    # 1. Draw uniform random probabilities u in [0, 1) for each short-reading beam.
+    # 2. Pass `u` through the inverted CDF: z = -ln(1 - u * (1 - exp(-lam * zs))) / lam
+    #    to map uniform values onto an exponential decay bounded strictly within [0, zs].
+    m = cause == 1
+    # Generate uniform random numbers u in [0, 1) for each short-reading beam.
     u = rng.random(m.sum())
+    # Apply the inverse Cumulative Distribution Function (CDF^-1) of a truncated
+    # exponential distribution to transform uniform `u` into exponential distances
+    # bounded strictly between 0 and the wall distance `zs[m]`.
     z[m] = -np.log(1 - u * (1 - np.exp(-p["lam"] * zs[m]))) / p["lam"]
+
+    # --- Cause 2: Max-range failure (sensor misses target completely) ---
     m = cause == 2
     z[m] = Z_MAX
+
+    # --- Cause 3: Random phantom measurement (uniform across full sensor range) ---
     m = cause == 3
     z[m] = rng.uniform(0, Z_MAX, m.sum())
+
     return z
+
 
 
 def learn(z, zs, iters=30):
@@ -137,7 +247,7 @@ def main():
     # --- 4. Calibrate: recover the parameters from the log --------------------------------
     est = learn(z, zs)
     print(f"\n{'parameter':10s} {'true':>8s} {'learned':>9s}")
-    for k in TRUE:
+    for k in TRUE.keys():
         print(f"{k:10s} {TRUE[k]:8.3f} {est[k]:9.3f}")
 
     # --- 5. What to notice --------------------------------------------------------------
