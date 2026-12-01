@@ -50,6 +50,8 @@ Full-quality files: [`proof_overlay.mp4`](isaac_sim/sim_foundations/aisle_demo/m
 
 One command ([`run_proof.sh`](isaac_sim/sim_foundations/aisle_demo/run_proof.sh)) starts all three and decides **pass or fail against criteria written before the run**: reach x ≥ 30 m, stay within ±30 cm of the aisle line, no tipping, stay on the floor, stop on its own, all topics in the bag. Result: 30.50 m, 1.5 cm maximum lateral error, 0.6° maximum tilt, **PASS** ([report](isaac_sim/sim_foundations/aisle_demo/results/proof_report_20261118_202405_chase.txt)). The runs are deterministic: repeated runs stop at the same simulation time to the frame.
 
+How each piece was built and checked (robot, OmniGraph, URDF import, headless, ROS 2) is in [`isaac_sim/sim_foundations/`](isaac_sim/sim_foundations/README.md); the lidar work (scan patterns, the beam model, Isaac Sim's RTX lidar on a bench, a Livox Mid-360 twin) is in [`isaac_sim/sensor_simulation/`](isaac_sim/sensor_simulation/README.md).
+
 ## From a robot's mapping run to a USD stage
 
 ```mermaid

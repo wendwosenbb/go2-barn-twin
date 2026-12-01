@@ -18,6 +18,7 @@
 # Run (laptop, repo venv):  cd isaac_sim/sensor_simulation/lidar_theory && python lidar_raycast_toy.py
 
 import os
+import sys
 
 import numpy as np
 import matplotlib
@@ -32,7 +33,9 @@ from scan_patterns import load_csv, mid360_proxy_pattern   # the scan pattern (s
 FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
 
 # Measured Mid-360 pattern if it's there (git-ignored third_party/, see scan_patterns.py),
-# otherwise the proxy. The report line says which one was used.
+# otherwise the proxy (or force the proxy with --proxy). The report line says which one was
+# used. A figure made from the CSV is third-party-derived: it gets a _csv suffix, which
+# .gitignore keeps out of the repo; only the proxy figure is committed.
 CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                    "../../../third_party/livox_scan_mode/mid360.csv")
 
@@ -120,12 +123,13 @@ def main():
     birds = birds[np.hypot(birds[:, 0] - START[0], birds[:, 1] - START[1]) > 1.0][:150]
 
     # --- 3. Step 1: pattern (sensor frame) and per-point times ---------------------------
-    if os.path.exists(CSV):
+    use_csv = os.path.exists(CSV) and "--proxy" not in sys.argv
+    if use_csv:
         az, el, t = load_csv(CSV, SCAN_S)
         print("pattern: measured Mid-360 (mid360.csv)")
     else:
         az, el, t = mid360_proxy_pattern(SCAN_S)
-        print("pattern: PROXY (mid360.csv not found): shape is not the real Mid-360's")
+        print("pattern: PROXY (mid360.csv not found or --proxy): shape is not the real Mid-360's")
     a, e = np.radians(az), np.radians(el)
     d_local = np.column_stack([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
 
@@ -172,7 +176,7 @@ def main():
     ax[1].set(xlabel="range (m)", ylabel="naive error (cm)",
               title="distortion grows with range (rotation) and with firing time (colour)")
     fig.tight_layout()
-    out = os.path.join(FIG_DIR, "lidar_raycast_toy.png")
+    out = os.path.join(FIG_DIR, "lidar_raycast_toy" + ("_csv" if use_csv else "") + ".png")
     fig.savefig(out, dpi=110)
     print(f"wrote {out}")
 
@@ -183,8 +187,9 @@ def main():
     # 2. A walking Go2 also pitches and rolls every step: the same effect in 3D, at the gait
     #    frequency. This is why legged-robot lidar SLAM fuses the IMU (the Mid-360 has one).
     # 3. In Isaac Sim the RTX lidar casts each beam at its own firing time while the scene
-    #    moves, IF motion is enabled (the ROS 2 bridge scene warned "MotionBVH ... not enabled": then every
-    #    beam sees the scene frozen at one instant, and this distortion is MISSING from the sim).
+    #    moves, IF motion is enabled (the ROS 2 bridge scene warned "MotionBVH ... not
+    #    enabled": then every beam sees the scene frozen at one instant, and this distortion is
+    #    MISSING from the sim).
     #    A twin that hides distortion makes SLAM look better in sim than it will be on the robot.
     # 4. Set W = 0 and V = 0: naive == deskewed. Set W = 1.0: watch the walls bend.
 
