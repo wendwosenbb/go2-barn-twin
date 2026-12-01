@@ -33,7 +33,7 @@
 #     partial frames (ROS2 RTX lidar helper: fullScan = True, point_cloud type only).
 #
 # Run:
-#   laptop:  python mid360_twin.py ../../../third_party/livox_scan_mode/mid360.csv
+#   laptop:  python mid360_twin.py [path/to/mid360.csv]   (default: third_party/livox_scan_mode/mid360.csv)
 #            (checks the pattern against the datasheet, splits it into emitter states, checks
 #             the budget, writes mid360_emitter_states.npz for the VM step)
 #   VM:      docker exec isaac-sim /isaac-sim/python.sh /isaac-sim/work/mid360_twin.py --vm
@@ -45,7 +45,10 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lesson1_lidar_theory"))
+# Paths next to the code are built from this file's folder, never from the current directory:
+# the script then runs the same from anywhere (repo root, its own folder, docker exec).
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "lesson1_lidar_theory"))
 from scan_patterns import coverage, load_csv          # noqa: E402  (Lesson 1; format notes there)
 
 RATE_HZ = 200_000          # points per second (spec) -> time of row i = i / RATE_HZ
@@ -53,7 +56,8 @@ FRAME_S = 0.1              # 10 Hz frames
 LASERS = 4                 # the measured file fires 4 lasers together (rows in groups of 4)
 BYTES_PER_EMITTER = 16     # 4 required fields (staff's estimate)
 BUDGET = 5 * 1024 * 1024   # bytes per lidar prim (staff: RTX Hydra render bridge limit)
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+CSV_DEFAULT = os.path.join(HERE, "../../../third_party/livox_scan_mode/mid360.csv")
+OUT = os.path.join(HERE,
                    "../../../third_party/livox_scan_mode/mid360_emitter_states.npz")   # derived from
 #   third-party data: kept in git-ignored third_party/, not committed
 
@@ -94,9 +98,14 @@ def main_laptop(path):
     a, e, tf, ch = build_emitter_states(az, el, t, n_frames)
     per_state = a.shape[2]
     print(f"\n2. Emitter states: {LASERS} prims (one per laser) x {n_frames} states x {per_state} emitters")
-    # Check the split: each laser (row slot k of every 4-row group) has its OWN elevation band.
-    # The 4 lasers fire together but NOT at one azimuth (typically ~4 deg apart), as the forum
-    # user also found: "4 beams at different zenith and azimuth firing at the same time".
+    # Check the split. The 4 lasers (row slot k of every 4-row group) do NOT have their own
+    # elevation bands: all four sweep nearly the whole FOV. They form a short LINE of beams
+    # ~3 deg apart that the prisms carry around the rosette and rotate as it goes, so the
+    # azimuth spread inside a group varies (0 deg when the line is vertical, median ~4 deg).
+    # Slots 0 and 3 are the line's ends (they reach the FOV limits), 1 and 2 the middle (stop
+    # ~2-3 deg short): that's why the ranges below come in pairs. Each slot is a smooth track
+    # (~0.03 deg between its own firings vs ~1.4 deg between consecutive rows), so "row i ->
+    # laser i % 4" follows the physical lasers: the 4 prims split the BUDGET, not the FOV.
     for k in range(LASERS):
         print(f"   laser {k}: elevation {e[k].min():6.2f}..{e[k].max():6.2f} deg")
     g = np.ptp(a[:, :, :], axis=0)
@@ -139,4 +148,4 @@ def main_laptop(path):
 if __name__ == "__main__":
     if "--vm" in sys.argv:
         raise SystemExit("VM part not written yet: see the outline at the end of this file")
-    main_laptop(sys.argv[1] if len(sys.argv) > 1 else "../../../third_party/livox_scan_mode/mid360.csv")
+    main_laptop(sys.argv[1] if len(sys.argv) > 1 else CSV_DEFAULT)

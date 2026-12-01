@@ -27,6 +27,10 @@ import matplotlib.pyplot as plt
 from beam_model import Z_MAX, sample                 # the sensor model (step 3)
 from scan_patterns import load_csv, mid360_proxy_pattern   # the scan pattern (step 1)
 
+# Figures go next to the scripts, whichever directory you run from (a bare "figures/" path
+# lands in the current directory: running from the repo root made a stray figures/ there).
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+
 # Measured Mid-360 pattern if it's there (git-ignored third_party/, see scan_patterns.py),
 # otherwise the proxy. The report line says which one was used.
 CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -109,7 +113,7 @@ def cast(o, d, birds):
 
 def main():
     rng = np.random.default_rng(1)
-    os.makedirs("figures", exist_ok=True)
+    os.makedirs(FIG_DIR, exist_ok=True)
     # Birds: 150 on the floor near the robot (x 0..20), not inside the robot's footprint
     birds = np.column_stack([rng.uniform(0, 20, 400), rng.uniform(Y_MIN + 0.3, Y_MAX - 0.3, 400),
                              np.full(400, BIRD_R)])
@@ -168,8 +172,9 @@ def main():
     ax[1].set(xlabel="range (m)", ylabel="naive error (cm)",
               title="distortion grows with range (rotation) and with firing time (colour)")
     fig.tight_layout()
-    fig.savefig("figures/lidar_raycast_toy.png", dpi=110)
-    print("wrote figures/lidar_raycast_toy.png")
+    out = os.path.join(FIG_DIR, "lidar_raycast_toy.png")
+    fig.savefig(out, dpi=110)
+    print(f"wrote {out}")
 
     # --- 8. What to notice --------------------------------------------------------------
     # 1. Points fired EARLY in the scan (dark) have the biggest error: the robot moved most

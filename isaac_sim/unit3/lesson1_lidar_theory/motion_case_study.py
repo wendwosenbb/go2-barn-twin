@@ -31,6 +31,10 @@ import lidar_raycast_toy as toy       # the simulator; its pose() reads toy.V an
 from beam_model import Z_MAX, sample
 from scan_patterns import load_csv, mid360_proxy_pattern
 
+# Figures go next to the scripts, whichever directory you run from (a bare "figures/" path
+# lands in the current directory: running from the repo root made a stray figures/ there).
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+
 CASES = [   # name, v (m/s), w (rad/s), what it stands for
     ("S_static", 0.0, 0.0, "standing still (reference)"),
     ("D_straight", 1.0, 0.0, "driving straight, brisk Go2 trot"),
@@ -39,7 +43,7 @@ CASES = [   # name, v (m/s), w (rad/s), what it stands for
     ("E_fast_turn", 1.0, 1.0, "driving and turning twice as fast"),
 ]
 RANGE_BINS = [0, 2, 5, 10, 20, 40]
-OUT = "figures/motion_cases"
+OUT = os.path.join(FIG_DIR, "motion_cases")
 
 
 def run_case(v, w, d_local, t, z_noise_rng_seed, birds):

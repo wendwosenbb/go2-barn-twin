@@ -62,6 +62,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from math import erf, sqrt
 
+# Figures go next to the scripts, whichever directory you run from (a bare "figures/" path
+# lands in the current directory: running from the repo root made a stray figures/ there).
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+
 # creates a new function (erf_v) 
 # that automatically loops over every number inside a NumPy array 
 # and applies math.erf to each one element-by-element.
@@ -220,7 +224,7 @@ def learn(z, zs, iters=30):
 
 def main():
     rng = np.random.default_rng(0)        # fixed seed: same "log" every run (reproducible)
-    os.makedirs("figures", exist_ok=True)
+    os.makedirs(FIG_DIR, exist_ok=True)
 
     # --- 2. The density for one beam whose true range is 5 m ------------------------------
     zs1 = 5.0
@@ -241,8 +245,9 @@ def main():
     ax[2].set(title="measured - true range (log of 20,000 beams)", xlabel="error (m)",
               yscale="log")
     fig.tight_layout()
-    fig.savefig("figures/beam_model.png", dpi=110)
-    print("wrote figures/beam_model.png")
+    out = os.path.join(FIG_DIR, "beam_model.png")
+    fig.savefig(out, dpi=110)
+    print(f"wrote {out}")
 
     # --- 4. Calibrate: recover the parameters from the log --------------------------------
     est = learn(z, zs)

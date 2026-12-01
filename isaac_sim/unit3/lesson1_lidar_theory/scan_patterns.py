@@ -28,6 +28,10 @@ import matplotlib
 matplotlib.use("Agg")                     # write PNG files; no window needed
 import matplotlib.pyplot as plt
 
+# Figures go next to the scripts, whichever directory you run from (a bare "figures/" path
+# lands in the current directory: running from the repo root made a stray figures/ there).
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+
 # --- 1. The two sensors (numbers from the datasheets; proxy shape for the Mid-360) ---------
 VLP16 = dict(
     name="repetitive (VLP-16 class)",
@@ -140,7 +144,7 @@ def main():
         print(f"{d:10.2f} s {cv:13.1%} {cm:14.1%}   {len(av):>8d} / {len(am):d}")
 
     # --- 4. Figures ----------------------------------------------------------------------
-    os.makedirs("figures", exist_ok=True)
+    os.makedirs(FIG_DIR, exist_ok=True)
     fig, ax = plt.subplots(2, 2, figsize=(13, 8))
     av, ev, _ = vlp16_pattern(0.1)
     ax[0, 0].scatter(av, ev, s=0.2, c="tab:blue")
@@ -158,8 +162,9 @@ def main():
     ax[1, 1].legend()
     ax[1, 1].grid(True, which="both", alpha=0.3)
     fig.tight_layout()
-    fig.savefig("figures/scan_patterns" + ("_csv" if args.csv else "") + ".png", dpi=110)
-    print("\nwrote figures/scan_patterns" + ("_csv" if args.csv else "") + ".png")
+    out = os.path.join(FIG_DIR, "scan_patterns" + ("_csv" if args.csv else "") + ".png")
+    fig.savefig(out, dpi=110)
+    print(f"\nwrote {out}")
 
     # --- 5. What to notice (answers are in the lesson notes) ------------------------------
     # 1. The repetitive sensor's coverage is FLAT after one revolution: integrating longer
