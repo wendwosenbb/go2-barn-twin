@@ -4,7 +4,7 @@ SIM-01 (first part): physics for the barn -> barns/<barn_id>/layers/physics.usda
 Only barn_sim.usda includes this layer; barn.usda (rendering) stays physics-free.
 
 /World/PhysicsScene      the one physics scene: gravity -Z 9.81, 200 steps per second
-                         (Go2 runs at Isaac Lab's rate; see Unit 2 Lesson 3, B8)
+                         (Go2 runs at Isaac Lab's rate; see isaac_sim/sim_foundations/urdf_import/go2_import.py)
 over /World/Barn/Shell/* static colliders on the floor slab and the walls (triangle mesh:
                          exact shape, fine for things that never move). The roof is left
                          out: nothing reaches it.

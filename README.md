@@ -40,15 +40,15 @@ https://github.com/user-attachments/assets/18286311-c213-432a-bbf1-6545d131a221
 
 https://github.com/user-attachments/assets/23143486-6de8-46e5-a7cc-261224bc9aac
 
-Full-quality files: [`proof_overlay.mp4`](isaac_sim/unit2/lesson6_proof/media/proof_overlay.mp4), [`omniverse_barn_scene.mp4`](isaac_sim/unit2/lesson6_proof/media/omniverse_barn_scene.mp4) (download).
+Full-quality files: [`proof_overlay.mp4`](isaac_sim/sim_foundations/aisle_demo/media/proof_overlay.mp4), [`omniverse_barn_scene.mp4`](isaac_sim/sim_foundations/aisle_demo/media/omniverse_barn_scene.mp4) (download).
 
 **What the proof run shows.** A Carter robot (a wheeled stand-in until the Go2 can walk on `cmd_vel`) carries a camera and a 2D lidar down the 1.7 m aisle between a drinker line and a feeder line, from the robot's mapping start to 30 m in. Three separate processes talk only over ROS 2, as on a real robot:
 
-- **Simulator:** Isaac Sim 6.1, headless, opens `barn_sim.usda`, adds the robot and its ROS 2 graphs, and publishes `/clock`, `/odom`, `/tf`, `/tf_static`, `/scan`, `/image_raw` and `/camera_info` in simulation time ([`proof_sim.py`](isaac_sim/unit2/lesson6_proof/proof_sim.py)).
-- **Controller:** a small `rclpy` node on simulation time reads `/odom` and steers along the aisle line on `/cmd_vel`, with a watchdog, then stops at the goal ([`aisle_driver.py`](isaac_sim/unit2/lesson6_proof/aisle_driver.py)).
+- **Simulator:** Isaac Sim 6.1, headless, opens `barn_sim.usda`, adds the robot and its ROS 2 graphs, and publishes `/clock`, `/odom`, `/tf`, `/tf_static`, `/scan`, `/image_raw` and `/camera_info` in simulation time ([`proof_sim.py`](isaac_sim/sim_foundations/aisle_demo/proof_sim.py)).
+- **Controller:** a small `rclpy` node on simulation time reads `/odom` and steers along the aisle line on `/cmd_vel`, with a watchdog, then stops at the goal ([`aisle_driver.py`](isaac_sim/sim_foundations/aisle_demo/aisle_driver.py)).
 - **Recorder:** `ros2 bag record` of every topic.
 
-One command ([`run_proof.sh`](isaac_sim/unit2/lesson6_proof/run_proof.sh)) starts all three and decides **pass or fail against criteria written before the run**: reach x ≥ 30 m, stay within ±30 cm of the aisle line, no tipping, stay on the floor, stop on its own, all topics in the bag. Result: 30.50 m, 1.5 cm maximum lateral error, 0.6° maximum tilt, **PASS** ([report](isaac_sim/unit2/lesson6_proof/results/proof_report_20261118_202405_chase.txt)). The runs are deterministic: repeated runs stop at the same simulation time to the frame.
+One command ([`run_proof.sh`](isaac_sim/sim_foundations/aisle_demo/run_proof.sh)) starts all three and decides **pass or fail against criteria written before the run**: reach x ≥ 30 m, stay within ±30 cm of the aisle line, no tipping, stay on the floor, stop on its own, all topics in the bag. Result: 30.50 m, 1.5 cm maximum lateral error, 0.6° maximum tilt, **PASS** ([report](isaac_sim/sim_foundations/aisle_demo/results/proof_report_20261118_202405_chase.txt)). The runs are deterministic: repeated runs stop at the same simulation time to the frame.
 
 ## From a robot's mapping run to a USD stage
 
@@ -169,9 +169,9 @@ go2-barn-twin/
 │   │       └── renders/              cameras.usda + the images in this README
 │   ├── scripts/                      every generator, the validator and the lidar tools
 │   └── scratch/                      experiments
-├── isaac_sim/                        Isaac Sim course work, one folder per unit and lesson
-│   ├── unit2/lesson1..6_*/           GUI scenes + the same in Python; lesson6_proof = the run above
-│   └── unit3/                        sensor simulation: lidar theory scripts (laptop), GPU lessons
+├── isaac_sim/                        Isaac Sim 6.1 work on the twin
+│   ├── sim_foundations/              robot, OmniGraph, URDF import, headless, ROS 2; aisle_demo = the run above
+│   └── sensor_simulation/            lidar theory (laptop), RTX lidar bench, Mid-360 twin
 ├── infra/                            AWS GPU workstation for Isaac Sim (see infra/README.md)
 └── docs/                             README images and the cameras that make them
 ```
