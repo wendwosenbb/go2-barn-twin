@@ -1,0 +1,790 @@
+OS1 lidar prim: /World/OS1/sensor (expect /World/OS1/sensor)
+wrapper /World/OS1 applied schemas: [] (expect none of the lidar's)
+
+######## /World/OS1/sensor  (type OmniLidar)
+=============list of applied schemas of omnilidar=========
+  OmniSensorGenericLidarCoreAPI
+  OmniSensorAPI
+  OmniSensorEncryptionAPI
+  OmniSensorGenericLidarCoreEmitterStateAPI:s001
+EmitterState schema: OmniSensorGenericLidarCoreEmitterStateAPI
+EmitterState instances: ['s001']
+Count (Q1): 1
+=====OmniSensorEncryptionAPI======
+  omni:sensor:encryption:params: Vt.UCharArray() (fallback)
+======EmitterStateAttributes (Grouped by Instance) + emitter count vs array length pass/fail========
+
+--- Instance: s001 (numberOfEmitters = 128) ---
+  azimuthDeg               | float[]    | len=   128 | [4.199999809265137, 1.3899999856948853, -1.409999966621399] | -4.230000019073486..4.230000019073486 | AUTHORED | len OK
+  bank                     | uint[]     | len=     0 | [] | - | fallback | empty (optional field)
+  channelId                | uint[]     | len=   128 | [1, 2, 3] | 1..128 | AUTHORED | len OK
+  distanceCorrectionM      | float[]    | len=   128 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  elevationDeg             | float[]    | len=   128 | [20.93000030517578, 20.670000076293945, 20.360000610351562] | -21.479999542236328..20.93000030517578 | AUTHORED | len OK
+  emitterPeakPowerW        | float[]    | len=     0 | [] | - | fallback | empty (optional field)
+  fireTimeNs               | uint[]     | len=   128 | [381, 1143, 1905] | 381..97155 | AUTHORED | len OK
+  focalDistM               | float[]    | len=   128 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  focalSlope               | float[]    | len=   128 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  horOffsetM               | float[]    | len=   128 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  isROIState               | bool       | single   | False | fallback
+  rangeId                  | uint[]     | len=     0 | [] | - | fallback | empty (optional field)
+  reportRateDiv            | float[]    | len=   128 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  roi                      | bool[]     | len=     0 | [] | - | fallback | empty (optional field)
+  vertOffsetM              | float[]    | len=   128 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  state s001: PASS (every non-empty array has numberOfEmitters entries)
+
+====== prim-level settings (omni:sensor:Core:*, not per state) ======
+  accumulateOutputs                  bool       True AUTHORED
+  aspectRatio                        float      1.0 FALLBACK
+  avgPowerW                          float      0.0020000000949949026 AUTHORED
+  azimuthErrorMean                   float      0.0 AUTHORED
+  azimuthErrorStd                    float      0.009999999776482582 AUTHORED
+  beamWaistHorM                      float      0.0020000000949949026 FALLBACK
+  beamWaistVerM                      float      0.0020000000949949026 FALLBACK
+  bitDepthResolution                 float      65536.0 FALLBACK
+  calibrationGain                    float      40.0 FALLBACK
+  customFrameOfReferenceTrafo        float[]    Vt.FloatArray(6, (0, 0, 0, 0, 0, 0)) FALLBACK
+  divergenceHorDeg                   float      0.0 FALLBACK
+  divergenceVerDeg                   float      0.0 FALLBACK
+  effectiveApertureSizeM             float      0.009999999776482582 FALLBACK
+  elementsCoordsType                 token      'SPHERICAL' FALLBACK
+  elevationErrorMean                 float      0.0 AUTHORED
+  elevationErrorStd                  float      0.009999999776482582 AUTHORED
+  emitterStatesFile                  string     '' FALLBACK
+  farRangeM                          float      120.0 AUTHORED
+  focusDistM                         float      0.15000000596046448 FALLBACK
+  instantLidar                       bool       False FALLBACK
+  intensityMappingDecoding           float[]    Vt.FloatArray() FALLBACK
+  intensityMappingEncoding           float[]    Vt.FloatArray() FALLBACK
+  intensityMappingType               token      'LINEAR' AUTHORED
+  intensityProcessing                token      'NORMALIZATION' AUTHORED
+  intensityScalePercent              float      255.0 FALLBACK
+  maxAzimuthROI                      float      400.0 FALLBACK
+  maxReturns                         uint       2 AUTHORED
+  minAzimuthROI                      float      400.0 FALLBACK
+  minDistBetweenEchosM               float      0.4000000059604645 FALLBACK
+  minReflectance                     float      0.10000000149011612 AUTHORED
+  minReflectionRangeM                float      200.0 FALLBACK
+  Msquared                           float      1.399999976158142 FALLBACK
+  nearRangeM                         float      0.30000001192092896 AUTHORED
+  numberOfChannels                   uint       128 AUTHORED
+  numberOfEmitters                   uint       128 AUTHORED
+  numLines                           uint       0 FALLBACK
+  numRaysPerLine                     uint[]     Vt.UIntArray() FALLBACK
+  originErrorMean                    float[]    Vt.FloatArray(3, (0, 0, 0)) FALLBACK
+  originErrorStd                     float[]    Vt.FloatArray(3, (0, 0, 0)) FALLBACK
+  outputFrameOfReference             token      'SENSOR' FALLBACK
+  outputMotionCompensationState      token      'NONCOMPENSATED' FALLBACK
+  patternFiringRateHz                uint       10240 AUTHORED
+  peakPowerW                         float      10.0 FALLBACK
+  pixelPitch                         float      40.0 FALLBACK
+  pulseTimeNs                        uint       6 AUTHORED
+  quantumEfficiency                  float      0.8999999761581421 FALLBACK
+  rangeAccuracyM                     float      0.029999999329447746 AUTHORED
+  rangeCount                         uint       0 FALLBACK
+  rangeOffsetM                       float      0.0 FALLBACK
+  rangeResolutionM                   float      0.0010000000474974513 AUTHORED
+  rangesMaxM                         float[]    Vt.FloatArray() FALLBACK
+  rangesMinM                         float[]    Vt.FloatArray() FALLBACK
+  rayType                            token      'IDEALIZED' AUTHORED
+  reflectionPowerFraction            float      0.5 FALLBACK
+  reportRateBaseHz                   uint       10240 AUTHORED
+  rotationDirection                  token      'CW' AUTHORED
+  scanRateBaseHz                     uint       10 AUTHORED
+  scanType                           token      'ROTARY' AUTHORED
+  skipDroppingInvalidPoints          bool       False AUTHORED
+  startAzimuthOffsetDeg              float      0.0 FALLBACK
+  stateResolutionStep                uint       1 FALLBACK
+  tiledSubSampling                   uint       0 FALLBACK
+  transmissionPowerFraction          float      1.0 FALLBACK
+  validEndAzimuthDeg                 float      360.0 FALLBACK
+  validStartAzimuthDeg               float      0.0 FALLBACK
+  waveLengthNm                       float      903.0 FALLBACK
+
+  Q3 settings:
+    emitterStatesFile                  string     '' FALLBACK
+    farRangeM                          float      120.0 AUTHORED
+    minReflectionRangeM                float      200.0 FALLBACK
+    nearRangeM                         float      0.30000001192092896 AUTHORED
+    numberOfChannels                   uint       128 AUTHORED
+    numberOfEmitters                   uint       128 AUTHORED
+    patternFiringRateHz                uint       10240 AUTHORED
+    reportRateBaseHz                   uint       10240 AUTHORED
+    scanRateBaseHz                     uint       10 AUTHORED
+    scanType                           token      'ROTARY' AUTHORED
+    stateResolutionStep                uint       1 FALLBACK
+
+====== Emitter-State Memory Budget ======
+States (instances) : 1
+numberOfEmitters   : 128
+Total bytes        : 5,120 B
+Total MiB          : 0.004883 MiB  (budget ~5 MiB, forum figure)
+Bytes per emitter  : 40.00 B  (forum figure: 16)
+
+--- Per-Field Element Sizes (from b) ---
+  azimuthDeg           | dtype=float32    | 4 bytes/elem
+  channelId            | dtype=uint32     | 4 bytes/elem
+  distanceCorrectionM  | dtype=float32    | 4 bytes/elem
+  elevationDeg         | dtype=float32    | 4 bytes/elem
+  fireTimeNs           | dtype=uint32     | 4 bytes/elem
+  focalDistM           | dtype=float32    | 4 bytes/elem
+  focalSlope           | dtype=float32    | 4 bytes/elem
+  horOffsetM           | dtype=float32    | 4 bytes/elem
+  reportRateDiv        | dtype=float32    | 4 bytes/elem
+  vertOffsetM          | dtype=float32    | 4 bytes/elem
+
+Detected Emitter-State Schema : OmniSensorGenericLidarCoreEmitterStateAPI
+Detected Core Lidar Schema    : OmniSensorGenericLidarCoreAPI
+
+====== OmniSensorGenericLidarCoreEmitterStateAPI Properties ======
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:azimuthDeg
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:bank
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:channelId
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:distanceCorrectionM
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:elevationDeg
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:emitterPeakPowerW
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:fireTimeNs
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:focalDistM
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:focalSlope
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:horOffsetM
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:isROIState
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:rangeId
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:roi
+  omni:sensor:Core:emitterState:__INSTANCE_NAME__:vertOffsetM
+
+====== OmniSensorGenericLidarCoreAPI Target Attributes ======
+  omni:sensor:Core:emitterStatesFile | type=string | fallback=''
+  omni:sensor:Core:stateResolutionStep | type=uint | fallback=1
+
+Found 300 USD files under https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.1/Isaac/Sensors (stopped at max_files: raise it if a vendor is missing)
+
+File                                          | Variant                            | scanType     | Emitters | States | MiB      | emitterStatesFile
+--------------------------------------------------------------------------------------------------------------------------------------------
+HESAI/Hesai_XT32_SD10.usda                    | (none)                             | ROTARY       |       32 |      1 |   0.0012 | 
+HESAI/XT-32.usd                               | ROS=Disabled                       | ROTARY       |       32 |      1 |   0.0012 | 
+HESAI/XT-32.usd                               | ROS=Enabled                        | ROTARY       |       32 |      1 |   0.0012 | 
+HESAI/XT32_SD10/HESAI_XT32_SD10.usd           | ROS=Disabled                       | ROTARY       |       32 |      1 |   0.0012 | 
+HESAI/XT32_SD10/HESAI_XT32_SD10.usd           | ROS=Enabled                        | ROTARY       |       32 |      1 |   0.0012 | 
+HESAI/XT32_SD10/Hesai_XT32_SD10.usda          | (none)                             | ROTARY       |       32 |      1 |   0.0012 | 
+NVIDIA/Debug_Rotary.usda                      | (none)                             | ROTARY       |        1 |      1 |   0.0000 | 
+NVIDIA/Example_Rotary.usda                    | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+NVIDIA/Example_Rotary_2D.usda                 | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+NVIDIA/Example_Rotary_BEAMS.usda              | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+NVIDIA/Example_Solid_State.usda               | (none)                             | SOLID_STATE  |    50000 |      1 |   2.2888 | 
+NVIDIA/Example_Solid_State_BEAMS.usda         | (none)                             | SOLID_STATE  |    50000 |      1 |   2.2888 | 
+NVIDIA/Simple_Example_Solid_State.usda        | (none)                             | SOLID_STATE  |       12 |      1 |   0.0005 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV6_128ch10hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV6_128ch10hz2048res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV6_128ch10hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV6_128ch20hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV6_128ch20hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV7_128ch10hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV7_128ch10hz2048res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV7_128ch10hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV7_128ch20hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0.usd                            | sensor=OS0_REV7_128ch20hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV6_128ch10hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV6_128ch10hz2048res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV6_128ch10hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV6_128ch20hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV6_128ch20hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV7_128ch10hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV7_128ch10hz2048res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV7_128ch10hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV7_128ch20hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS0/OS0_REV7_128ch20hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_128ch10hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_128ch10hz2048res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_128ch10hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_128ch20hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_128ch20hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_32ch10hz1024res    | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_32ch10hz2048res    | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_32ch10hz512res     | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_32ch20hz1024res    | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV6_32ch20hz512res     | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV7_128ch10hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV7_128ch10hz2048res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV7_128ch10hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV7_128ch20hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1.usd                            | sensor=OS1_REV7_128ch20hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV6_128ch10hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV6_128ch10hz2048res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV6_128ch10hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV6_128ch20hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV6_128ch20hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV6_32ch10hz1024res.usda      | (none)                             | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1_REV6_32ch10hz2048res.usda      | (none)                             | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1_REV6_32ch10hz512res.usda       | (none)                             | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1_REV6_32ch20hz1024res.usda      | (none)                             | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1_REV6_32ch20hz512res.usda       | (none)                             | ROTARY       |       32 |      1 |   0.0012 | 
+Ouster/OS1/OS1_REV7_128ch10hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV7_128ch10hz2048res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV7_128ch10hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV7_128ch20hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS1/OS1_REV7_128ch20hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV6_128ch10hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV6_128ch10hz2048res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV6_128ch10hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV6_128ch20hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV6_128ch20hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV7_128ch10hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV7_128ch10hz2048res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV7_128ch10hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV7_128ch20hz1024res   | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2.usd                            | sensor=OS2_REV7_128ch20hz512res    | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV6_128ch10hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV6_128ch10hz2048res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV6_128ch10hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV6_128ch20hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV6_128ch20hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV7_128ch10hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV7_128ch10hz2048res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV7_128ch10hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV7_128ch20hz1024res.usda     | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/OS2/OS2_REV7_128ch20hz512res.usda      | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/VLS_128/Ouster_VLS_128.usd             | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+Ouster/VLS_128/Ouster_VLS_128.usda            | (none)                             | ROTARY       |      128 |      1 |   0.0049 | 
+SICK/LMS4000/SICK_LMS4000.usd                 | Product=LMS4111R                   | SOLID_STATE  |      840 |      1 |   0.0128 | 
+SICK/LMS4000/SICK_LMS4000.usd                 | Product=LMS4121R                   | SOLID_STATE  |      840 |      1 |   0.0128 | 
+SICK/LMS4000/SICK_LMS4000.usd                 | Product=LMS4124R                   | SOLID_STATE  |      840 |      1 |   0.0128 | 
+SICK/LMS4000/SICK_LMS4000.usd                 | Profile=Profile01_3p0m_0p0833deg   | N/A          |        0 |      0 |   0.0000 | 
+SICK/LMS4000/profiles/LMS4111R/SICK_LMS4111R_Profile01_3p0m_0p0833deg.usd | (none)                             | SOLID_STATE  |      840 |      1 |   0.0128 | 
+SICK/LMS4000/profiles/LMS4121R/SICK_LMS4121R_Profile01_3p0m_0p0833deg.usd | (none)                             | SOLID_STATE  |      840 |      1 |   0.0128 | 
+SICK/LMS4000/profiles/LMS4124R/SICK_LMS4124R_Profile01_5p5m_0p0833deg.usd | (none)                             | SOLID_STATE  |      840 |      1 |   0.0128 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Product=LMS5xxExtendedRange        | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Product=LMS5xxLiteHR               | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Product=LMS5xxLiteSR               | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Product=LMS5xxProHR                | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Product=LMS5xxProSR                | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile00_25Hz_0p1667deg   | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile01_25Hz_0p25deg     | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile02_35Hz_0p25deg     | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile03_35Hz_0p5deg      | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile04_50Hz_0p3333deg   | SOLID_STATE  |      570 |      1 |   0.0087 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile05_50Hz_0p5deg      | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile06_75Hz_0p5deg      | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile07_75Hz_1p0deg      | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile08_100Hz_0p667deg   | SOLID_STATE  |      285 |      1 |   0.0043 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile09_100Hz_1p0deg     | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile10_50Hz_0p1667deg   | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile11_75Hz_0p25deg     | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile12_100Hz_0p1667deg  | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile13_100Hz_0p3333deg  | SOLID_STATE  |      570 |      1 |   0.0087 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile14_100Hz_0p5deg     | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile15_25Hz_0p083deg    | SOLID_STATE  |     2289 |      1 |   0.0349 | 
+SICK/LMS5xx/SICK_LMS5xx.usd                   | Profile=Profile16_25Hz_0p042deg    | SOLID_STATE  |     4524 |      1 |   0.0690 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile00_25Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile01_25Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile02_35Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile03_35Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile04_50Hz_0p3333deg.usd | (none)                             | SOLID_STATE  |      570 |      1 |   0.0087 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile05_50Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile06_75Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile07_75Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile08_100Hz_0p667deg.usd | (none)                             | SOLID_STATE  |      285 |      1 |   0.0043 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile09_100Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile10_50Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile11_75Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile12_100Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile13_100Hz_0p3333deg.usd | (none)                             | SOLID_STATE  |      570 |      1 |   0.0087 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile14_100Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile15_25Hz_0p083deg.usd | (none)                             | SOLID_STATE  |     2289 |      1 |   0.0349 | 
+SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile16_25Hz_0p042deg.usd | (none)                             | SOLID_STATE  |     4524 |      1 |   0.0690 | 
+SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile01_25Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile03_35Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile05_50Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile06_75Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile07_75Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile01_25Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile03_35Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile05_50Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile06_75Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile07_75Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile00_25Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile01_25Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile02_35Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile03_35Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile04_50Hz_0p3333deg.usd | (none)                             | SOLID_STATE  |      570 |      1 |   0.0087 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile05_50Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile06_75Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile07_75Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile08_100Hz_0p667deg.usd | (none)                             | SOLID_STATE  |      285 |      1 |   0.0043 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile09_100Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile10_50Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile11_75Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile12_100Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile13_100Hz_0p3333deg.usd | (none)                             | SOLID_STATE  |      570 |      1 |   0.0087 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile14_100Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile15_25Hz_0p083deg.usd | (none)                             | SOLID_STATE  |     2289 |      1 |   0.0349 | 
+SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile16_25Hz_0p042deg.usd | (none)                             | SOLID_STATE  |     4524 |      1 |   0.0690 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile00_25Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile01_25Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile02_35Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile03_35Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile04_50Hz_0p3333deg.usd | (none)                             | SOLID_STATE  |      570 |      1 |   0.0087 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile05_50Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile06_75Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile07_75Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile08_100Hz_0p667deg.usd | (none)                             | SOLID_STATE  |      285 |      1 |   0.0043 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile09_100Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      190 |      1 |   0.0029 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile10_50Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile11_75Hz_0p25deg.usd | (none)                             | SOLID_STATE  |      760 |      1 |   0.0116 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile12_100Hz_0p1667deg.usd | (none)                             | SOLID_STATE  |     1140 |      1 |   0.0174 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile13_100Hz_0p3333deg.usd | (none)                             | SOLID_STATE  |      570 |      1 |   0.0087 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile14_100Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      380 |      1 |   0.0058 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile15_25Hz_0p083deg.usd | (none)                             | SOLID_STATE  |     2289 |      1 |   0.0349 | 
+SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile16_25Hz_0p042deg.usd | (none)                             | SOLID_STATE  |     4524 |      1 |   0.0690 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile01_12p5Hz_0p04deg   | SOLID_STATE  |     9000 |      1 |   0.1373 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile02_12p5Hz_0p06deg   | SOLID_STATE  |     6000 |      1 |   0.0916 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile04_12p5Hz_0p1deg    | SOLID_STATE  |     3600 |      1 |   0.0549 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile05_12p5Hz_0p12deg   | SOLID_STATE  |     3000 |      1 |   0.0458 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile11_12p5Hz_0p02deg   | SOLID_STATE  |    18000 |      1 |   0.2747 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile31_12p5Hz_0p24deg   | SOLID_STATE  |     1500 |      1 |   0.0229 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile32_12p5Hz_0p12deg   | SOLID_STATE  |     3000 |      1 |   0.0458 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile33_12p5Hz_0p08deg   | SOLID_STATE  |     4500 |      1 |   0.0687 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile35_12p5Hz_0p04deg   | SOLID_STATE  |     9000 |      1 |   0.1373 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile61_25Hz_0p08deg     | SOLID_STATE  |     4500 |      1 |   0.0687 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile62_25Hz_0p12deg     | SOLID_STATE  |     3000 |      1 |   0.0458 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile64_25Hz_0p2deg      | SOLID_STATE  |     1800 |      1 |   0.0275 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile65_25Hz_0p24deg     | SOLID_STATE  |     1500 |      1 |   0.0229 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile71_25Hz_0p04deg     | SOLID_STATE  |     9000 |      1 |   0.1373 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile91_25Hz_0p48deg     | SOLID_STATE  |      750 |      1 |   0.0114 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile92_25Hz_0p24deg     | SOLID_STATE  |     1500 |      1 |   0.0229 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile93_25Hz_0p16deg     | SOLID_STATE  |     2250 |      1 |   0.0343 | 
+SICK/LRS4000/SICK_LRS4000.usd                 | Profile=Profile95_25Hz_0p08deg     | SOLID_STATE  |     4500 |      1 |   0.0687 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile01_12p5Hz_0p04deg.usd | (none)                             | SOLID_STATE  |     9000 |      1 |   0.1373 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile02_12p5Hz_0p06deg.usd | (none)                             | SOLID_STATE  |     6000 |      1 |   0.0916 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile04_12p5Hz_0p1deg.usd | (none)                             | SOLID_STATE  |     3600 |      1 |   0.0549 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile05_12p5Hz_0p12deg.usd | (none)                             | SOLID_STATE  |     3000 |      1 |   0.0458 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile11_12p5Hz_0p02deg.usd | (none)                             | SOLID_STATE  |    18000 |      1 |   0.2747 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile31_12p5Hz_0p24deg.usd | (none)                             | SOLID_STATE  |     1500 |      1 |   0.0229 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile32_12p5Hz_0p12deg.usd | (none)                             | SOLID_STATE  |     3000 |      1 |   0.0458 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile33_12p5Hz_0p08deg.usd | (none)                             | SOLID_STATE  |     4500 |      1 |   0.0687 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile35_12p5Hz_0p04deg.usd | (none)                             | SOLID_STATE  |     9000 |      1 |   0.1373 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile61_25Hz_0p08deg.usd | (none)                             | SOLID_STATE  |     4500 |      1 |   0.0687 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile62_25Hz_0p12deg.usd | (none)                             | SOLID_STATE  |     3000 |      1 |   0.0458 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile64_25Hz_0p2deg.usd | (none)                             | SOLID_STATE  |     1800 |      1 |   0.0275 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile65_25Hz_0p24deg.usd | (none)                             | SOLID_STATE  |     1500 |      1 |   0.0229 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile71_25Hz_0p04deg.usd | (none)                             | SOLID_STATE  |     9000 |      1 |   0.1373 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile91_25Hz_0p48deg.usd | (none)                             | SOLID_STATE  |      750 |      1 |   0.0114 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile92_25Hz_0p24deg.usd | (none)                             | SOLID_STATE  |     1500 |      1 |   0.0229 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile93_25Hz_0p16deg.usd | (none)                             | SOLID_STATE  |     2250 |      1 |   0.0343 | 
+SICK/LRS4000/profiles/SICK_LRS4000_Profile95_25Hz_0p08deg.usd | (none)                             | SOLID_STATE  |     4500 |      1 |   0.0687 | 
+SICK/MRS1000/SICK_MRS1000.usd                 | Profile=Profile01_12p5Hz_0p25deg   | SOLID_STATE  |     1100 |      1 |   0.0168 | 
+SICK/MRS1000/SICK_MRS1000.usd                 | Profile=Profile02_6p25Hz_0p125deg  | SOLID_STATE  |     2200 |      1 |   0.0336 | 
+SICK/MRS1000/SICK_MRS1000.usd                 | Profile=Profile03_3p125Hz_0p0625deg | SOLID_STATE  |     4400 |      1 |   0.0671 | 
+SICK/MRS1000/profiles/SICK_MRS1000_Profile01_12p5Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1100 |      1 |   0.0168 | 
+SICK/MRS1000/profiles/SICK_MRS1000_Profile02_6p25Hz_0p125deg.usd | (none)                             | SOLID_STATE  |     2200 |      1 |   0.0336 | 
+SICK/MRS1000/profiles/SICK_MRS1000_Profile03_3p125Hz_0p0625deg.usd | (none)                             | SOLID_STATE  |     4400 |      1 |   0.0671 | 
+SICK/microScan3/SICK_microScan3.usd           | Profile=Profile01_4p0m_33p3Hz      | SOLID_STATE  |      537 |      1 |   0.0082 | 
+SICK/microScan3/SICK_microScan3.usd           | Profile=Profile02_4p0m_25p0Hz      | SOLID_STATE  |      715 |      1 |   0.0109 | 
+SICK/microScan3/SICK_microScan3.usd           | Profile=Profile03_5p5m_33p3Hz      | SOLID_STATE  |      537 |      1 |   0.0082 | 
+SICK/microScan3/SICK_microScan3.usd           | Profile=Profile04_5p5m_25p0Hz      | SOLID_STATE  |      715 |      1 |   0.0109 | 
+SICK/microScan3/SICK_microScan3.usd           | Profile=Profile05_9p0m_25p0Hz      | SOLID_STATE  |     2201 |      1 |   0.0336 | 
+SICK/microScan3/SICK_microScan3.usd           | Profile=Profile06_9p0m_20p0Hz      | SOLID_STATE  |     2751 |      1 |   0.0420 | 
+SICK/microScan3/profiles/SICK_microScan3_Profile01_4p0m_33p3Hz.usd | (none)                             | SOLID_STATE  |      537 |      1 |   0.0082 | 
+SICK/microScan3/profiles/SICK_microScan3_Profile02_4p0m_25p0Hz.usd | (none)                             | SOLID_STATE  |      715 |      1 |   0.0109 | 
+SICK/microScan3/profiles/SICK_microScan3_Profile03_5p5m_33p3Hz.usd | (none)                             | SOLID_STATE  |      537 |      1 |   0.0082 | 
+SICK/microScan3/profiles/SICK_microScan3_Profile04_5p5m_25p0Hz.usd | (none)                             | SOLID_STATE  |      715 |      1 |   0.0109 | 
+SICK/microScan3/profiles/SICK_microScan3_Profile05_9p0m_25p0Hz.usd | (none)                             | SOLID_STATE  |     2201 |      1 |   0.0336 | 
+SICK/microScan3/profiles/SICK_microScan3_Profile06_9p0m_20p0Hz.usd | (none)                             | SOLID_STATE  |     2751 |      1 |   0.0420 | 
+SICK/multiScan100/SICK_multiScan100.usd       | Product=multiScan136               | SOLID_STATE  |    10800 |      1 |   0.1648 | 
+SICK/multiScan100/SICK_multiScan100.usd       | Product=multiScan165               | SOLID_STATE  |    11520 |      1 |   0.1758 | 
+SICK/multiScan100/SICK_multiScan100.usd       | Product=multiScan165S              | SOLID_STATE  |    11520 |      1 |   0.1758 | 
+SICK/multiScan100/SICK_multiScan100.usd       | Product=multiScan166               | SOLID_STATE  |    10800 |      1 |   0.1648 | 
+SICK/multiScan100/SICK_multiScan100.usd       | Profile=Profile01_20Hz_0p5deg      | N/A          |        0 |      0 |   0.0000 | 
+SICK/multiScan100/profiles/multiScan136/SICK_multiScan136_Profile01_20Hz_0p125deg.usd | (none)                             | SOLID_STATE  |    10800 |      1 |   0.1648 | 
+SICK/multiScan100/profiles/multiScan165/SICK_multiScan165_Profile01_20Hz_0p5deg.usd | (none)                             | SOLID_STATE  |    11520 |      1 |   0.1758 | 
+SICK/multiScan100/profiles/multiScan165S/SICK_multiScan165S_Profile01_20Hz_0p5deg.usd | (none)                             | SOLID_STATE  |    11520 |      1 |   0.1758 | 
+SICK/multiScan100/profiles/multiScan166/SICK_multiScan166_Profile01_20Hz_0p125deg.usd | (none)                             | SOLID_STATE  |    10800 |      1 |   0.1648 | 
+SICK/nanoScan3/SICK_nanoScan3.usd             | (none)                             | SOLID_STATE  |     1651 |      1 |   0.0252 | 
+SICK/nanoScan3/profiles/SICK_nanoScan3_Lidar.usd | (none)                             | SOLID_STATE  |     1651 |      1 |   0.0252 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Product=picoScan120                | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Product=picoScan150Core            | N/A          |        0 |      0 |   0.0000 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Product=picoScan150Prime           | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Product=picoScan150Pro             | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile01_15Hz_0p5deg      | SOLID_STATE  |      552 |      1 |   0.0084 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile02_15Hz_0p33deg     | SOLID_STATE  |      836 |      1 |   0.0128 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile03_20Hz_0p1deg      | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile04_20Hz_0p25deg     | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile05_25Hz_0p25deg     | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile06_30Hz_0p1deg      | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile07_40Hz_0p25deg     | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile08_50Hz_0p25deg     | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile09_15Hz_0p05deg     | SOLID_STATE  |     5520 |      1 |   0.0842 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile10_40Hz_0p125deg    | SOLID_STATE  |     2208 |      1 |   0.0337 | 
+SICK/picoScan100/SICK_picoScan100.usd         | Profile=Profile11_15Hz_1p0deg      | SOLID_STATE  |      276 |      1 |   0.0042 | 
+SICK/picoScan100/profiles/picoScan120/SICK_picoScan120_Profile03_20Hz_0p1deg.usd | (none)                             | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/profiles/picoScan150Core/SICK_picoScan150Core_Profile02_15Hz_0p33deg.usd | (none)                             | SOLID_STATE  |      836 |      1 |   0.0128 | 
+SICK/picoScan100/profiles/picoScan150Core/SICK_picoScan150Core_Profile05_25Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Core/SICK_picoScan150Core_Profile11_15Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      276 |      1 |   0.0042 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile01_15Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      552 |      1 |   0.0084 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile02_15Hz_0p33deg.usd | (none)                             | SOLID_STATE  |      836 |      1 |   0.0128 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile03_20Hz_0p1deg.usd | (none)                             | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile04_20Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile05_25Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile06_30Hz_0p1deg.usd | (none)                             | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile07_40Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile08_50Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile09_15Hz_0p05deg.usd | (none)                             | SOLID_STATE  |     5520 |      1 |   0.0842 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile10_40Hz_0p125deg.usd | (none)                             | SOLID_STATE  |     2208 |      1 |   0.0337 | 
+SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile11_15Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      276 |      1 |   0.0042 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile01_15Hz_0p5deg.usd | (none)                             | SOLID_STATE  |      552 |      1 |   0.0084 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile02_15Hz_0p33deg.usd | (none)                             | SOLID_STATE  |      836 |      1 |   0.0128 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile03_20Hz_0p1deg.usd | (none)                             | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile04_20Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile05_25Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile06_30Hz_0p1deg.usd | (none)                             | SOLID_STATE  |     2760 |      1 |   0.0421 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile07_40Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile08_50Hz_0p25deg.usd | (none)                             | SOLID_STATE  |     1104 |      1 |   0.0168 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile09_15Hz_0p05deg.usd | (none)                             | SOLID_STATE  |     5520 |      1 |   0.0842 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile10_40Hz_0p125deg.usd | (none)                             | SOLID_STATE  |     2208 |      1 |   0.0337 | 
+SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile11_15Hz_1p0deg.usd | (none)                             | SOLID_STATE  |      276 |      1 |   0.0042 | 
+
+281 lidar profiles in 300 files
+
+====== SOLID_STATE profiles: 196 ======
+  NVIDIA/Example_Solid_State.usda | (none) | states 1 | emitters 50000
+  NVIDIA/Example_Solid_State_BEAMS.usda | (none) | states 1 | emitters 50000
+  NVIDIA/Simple_Example_Solid_State.usda | (none) | states 1 | emitters 12
+  SICK/LMS4000/SICK_LMS4000.usd | Product=LMS4111R | states 1 | emitters 840
+  SICK/LMS4000/SICK_LMS4000.usd | Product=LMS4121R | states 1 | emitters 840
+  SICK/LMS4000/SICK_LMS4000.usd | Product=LMS4124R | states 1 | emitters 840
+  SICK/LMS4000/profiles/LMS4111R/SICK_LMS4111R_Profile01_3p0m_0p0833deg.usd | (none) | states 1 | emitters 840
+  SICK/LMS4000/profiles/LMS4121R/SICK_LMS4121R_Profile01_3p0m_0p0833deg.usd | (none) | states 1 | emitters 840
+  SICK/LMS4000/profiles/LMS4124R/SICK_LMS4124R_Profile01_5p5m_0p0833deg.usd | (none) | states 1 | emitters 840
+  SICK/LMS5xx/SICK_LMS5xx.usd | Product=LMS5xxExtendedRange | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Product=LMS5xxLiteHR | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Product=LMS5xxLiteSR | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Product=LMS5xxProHR | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Product=LMS5xxProSR | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile00_25Hz_0p1667deg | states 1 | emitters 1140
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile01_25Hz_0p25deg | states 1 | emitters 760
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile02_35Hz_0p25deg | states 1 | emitters 760
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile03_35Hz_0p5deg | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile04_50Hz_0p3333deg | states 1 | emitters 570
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile05_50Hz_0p5deg | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile06_75Hz_0p5deg | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile07_75Hz_1p0deg | states 1 | emitters 190
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile08_100Hz_0p667deg | states 1 | emitters 285
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile09_100Hz_1p0deg | states 1 | emitters 190
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile10_50Hz_0p1667deg | states 1 | emitters 1140
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile11_75Hz_0p25deg | states 1 | emitters 760
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile12_100Hz_0p1667deg | states 1 | emitters 1140
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile13_100Hz_0p3333deg | states 1 | emitters 570
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile14_100Hz_0p5deg | states 1 | emitters 380
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile15_25Hz_0p083deg | states 1 | emitters 2289
+  SICK/LMS5xx/SICK_LMS5xx.usd | Profile=Profile16_25Hz_0p042deg | states 1 | emitters 4524
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile00_25Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile01_25Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile02_35Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile03_35Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile04_50Hz_0p3333deg.usd | (none) | states 1 | emitters 570
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile05_50Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile06_75Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile07_75Hz_1p0deg.usd | (none) | states 1 | emitters 190
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile08_100Hz_0p667deg.usd | (none) | states 1 | emitters 285
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile09_100Hz_1p0deg.usd | (none) | states 1 | emitters 190
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile10_50Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile11_75Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile12_100Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile13_100Hz_0p3333deg.usd | (none) | states 1 | emitters 570
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile14_100Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile15_25Hz_0p083deg.usd | (none) | states 1 | emitters 2289
+  SICK/LMS5xx/profiles/LMS5xxExtendedRange/SICK_LMS5xxExtendedRange_Profile16_25Hz_0p042deg.usd | (none) | states 1 | emitters 4524
+  SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile01_25Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile03_35Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile05_50Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile06_75Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxLiteHR/SICK_LMS5xxLiteHR_Profile07_75Hz_1p0deg.usd | (none) | states 1 | emitters 190
+  SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile01_25Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile03_35Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile05_50Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile06_75Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxLiteSR/SICK_LMS5xxLiteSR_Profile07_75Hz_1p0deg.usd | (none) | states 1 | emitters 190
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile00_25Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile01_25Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile02_35Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile03_35Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile04_50Hz_0p3333deg.usd | (none) | states 1 | emitters 570
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile05_50Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile06_75Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile07_75Hz_1p0deg.usd | (none) | states 1 | emitters 190
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile08_100Hz_0p667deg.usd | (none) | states 1 | emitters 285
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile09_100Hz_1p0deg.usd | (none) | states 1 | emitters 190
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile10_50Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile11_75Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile12_100Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile13_100Hz_0p3333deg.usd | (none) | states 1 | emitters 570
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile14_100Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile15_25Hz_0p083deg.usd | (none) | states 1 | emitters 2289
+  SICK/LMS5xx/profiles/LMS5xxProHR/SICK_LMS5xxProHR_Profile16_25Hz_0p042deg.usd | (none) | states 1 | emitters 4524
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile00_25Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile01_25Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile02_35Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile03_35Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile04_50Hz_0p3333deg.usd | (none) | states 1 | emitters 570
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile05_50Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile06_75Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile07_75Hz_1p0deg.usd | (none) | states 1 | emitters 190
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile08_100Hz_0p667deg.usd | (none) | states 1 | emitters 285
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile09_100Hz_1p0deg.usd | (none) | states 1 | emitters 190
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile10_50Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile11_75Hz_0p25deg.usd | (none) | states 1 | emitters 760
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile12_100Hz_0p1667deg.usd | (none) | states 1 | emitters 1140
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile13_100Hz_0p3333deg.usd | (none) | states 1 | emitters 570
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile14_100Hz_0p5deg.usd | (none) | states 1 | emitters 380
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile15_25Hz_0p083deg.usd | (none) | states 1 | emitters 2289
+  SICK/LMS5xx/profiles/LMS5xxProSR/SICK_LMS5xxProSR_Profile16_25Hz_0p042deg.usd | (none) | states 1 | emitters 4524
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile01_12p5Hz_0p04deg | states 1 | emitters 9000
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile02_12p5Hz_0p06deg | states 1 | emitters 6000
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile04_12p5Hz_0p1deg | states 1 | emitters 3600
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile05_12p5Hz_0p12deg | states 1 | emitters 3000
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile11_12p5Hz_0p02deg | states 1 | emitters 18000
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile31_12p5Hz_0p24deg | states 1 | emitters 1500
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile32_12p5Hz_0p12deg | states 1 | emitters 3000
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile33_12p5Hz_0p08deg | states 1 | emitters 4500
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile35_12p5Hz_0p04deg | states 1 | emitters 9000
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile61_25Hz_0p08deg | states 1 | emitters 4500
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile62_25Hz_0p12deg | states 1 | emitters 3000
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile64_25Hz_0p2deg | states 1 | emitters 1800
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile65_25Hz_0p24deg | states 1 | emitters 1500
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile71_25Hz_0p04deg | states 1 | emitters 9000
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile91_25Hz_0p48deg | states 1 | emitters 750
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile92_25Hz_0p24deg | states 1 | emitters 1500
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile93_25Hz_0p16deg | states 1 | emitters 2250
+  SICK/LRS4000/SICK_LRS4000.usd | Profile=Profile95_25Hz_0p08deg | states 1 | emitters 4500
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile01_12p5Hz_0p04deg.usd | (none) | states 1 | emitters 9000
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile02_12p5Hz_0p06deg.usd | (none) | states 1 | emitters 6000
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile04_12p5Hz_0p1deg.usd | (none) | states 1 | emitters 3600
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile05_12p5Hz_0p12deg.usd | (none) | states 1 | emitters 3000
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile11_12p5Hz_0p02deg.usd | (none) | states 1 | emitters 18000
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile31_12p5Hz_0p24deg.usd | (none) | states 1 | emitters 1500
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile32_12p5Hz_0p12deg.usd | (none) | states 1 | emitters 3000
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile33_12p5Hz_0p08deg.usd | (none) | states 1 | emitters 4500
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile35_12p5Hz_0p04deg.usd | (none) | states 1 | emitters 9000
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile61_25Hz_0p08deg.usd | (none) | states 1 | emitters 4500
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile62_25Hz_0p12deg.usd | (none) | states 1 | emitters 3000
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile64_25Hz_0p2deg.usd | (none) | states 1 | emitters 1800
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile65_25Hz_0p24deg.usd | (none) | states 1 | emitters 1500
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile71_25Hz_0p04deg.usd | (none) | states 1 | emitters 9000
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile91_25Hz_0p48deg.usd | (none) | states 1 | emitters 750
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile92_25Hz_0p24deg.usd | (none) | states 1 | emitters 1500
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile93_25Hz_0p16deg.usd | (none) | states 1 | emitters 2250
+  SICK/LRS4000/profiles/SICK_LRS4000_Profile95_25Hz_0p08deg.usd | (none) | states 1 | emitters 4500
+  SICK/MRS1000/SICK_MRS1000.usd | Profile=Profile01_12p5Hz_0p25deg | states 1 | emitters 1100
+  SICK/MRS1000/SICK_MRS1000.usd | Profile=Profile02_6p25Hz_0p125deg | states 1 | emitters 2200
+  SICK/MRS1000/SICK_MRS1000.usd | Profile=Profile03_3p125Hz_0p0625deg | states 1 | emitters 4400
+  SICK/MRS1000/profiles/SICK_MRS1000_Profile01_12p5Hz_0p25deg.usd | (none) | states 1 | emitters 1100
+  SICK/MRS1000/profiles/SICK_MRS1000_Profile02_6p25Hz_0p125deg.usd | (none) | states 1 | emitters 2200
+  SICK/MRS1000/profiles/SICK_MRS1000_Profile03_3p125Hz_0p0625deg.usd | (none) | states 1 | emitters 4400
+  SICK/microScan3/SICK_microScan3.usd | Profile=Profile01_4p0m_33p3Hz | states 1 | emitters 537
+  SICK/microScan3/SICK_microScan3.usd | Profile=Profile02_4p0m_25p0Hz | states 1 | emitters 715
+  SICK/microScan3/SICK_microScan3.usd | Profile=Profile03_5p5m_33p3Hz | states 1 | emitters 537
+  SICK/microScan3/SICK_microScan3.usd | Profile=Profile04_5p5m_25p0Hz | states 1 | emitters 715
+  SICK/microScan3/SICK_microScan3.usd | Profile=Profile05_9p0m_25p0Hz | states 1 | emitters 2201
+  SICK/microScan3/SICK_microScan3.usd | Profile=Profile06_9p0m_20p0Hz | states 1 | emitters 2751
+  SICK/microScan3/profiles/SICK_microScan3_Profile01_4p0m_33p3Hz.usd | (none) | states 1 | emitters 537
+  SICK/microScan3/profiles/SICK_microScan3_Profile02_4p0m_25p0Hz.usd | (none) | states 1 | emitters 715
+  SICK/microScan3/profiles/SICK_microScan3_Profile03_5p5m_33p3Hz.usd | (none) | states 1 | emitters 537
+  SICK/microScan3/profiles/SICK_microScan3_Profile04_5p5m_25p0Hz.usd | (none) | states 1 | emitters 715
+  SICK/microScan3/profiles/SICK_microScan3_Profile05_9p0m_25p0Hz.usd | (none) | states 1 | emitters 2201
+  SICK/microScan3/profiles/SICK_microScan3_Profile06_9p0m_20p0Hz.usd | (none) | states 1 | emitters 2751
+  SICK/multiScan100/SICK_multiScan100.usd | Product=multiScan136 | states 1 | emitters 10800
+  SICK/multiScan100/SICK_multiScan100.usd | Product=multiScan165 | states 1 | emitters 11520
+  SICK/multiScan100/SICK_multiScan100.usd | Product=multiScan165S | states 1 | emitters 11520
+  SICK/multiScan100/SICK_multiScan100.usd | Product=multiScan166 | states 1 | emitters 10800
+  SICK/multiScan100/profiles/multiScan136/SICK_multiScan136_Profile01_20Hz_0p125deg.usd | (none) | states 1 | emitters 10800
+  SICK/multiScan100/profiles/multiScan165/SICK_multiScan165_Profile01_20Hz_0p5deg.usd | (none) | states 1 | emitters 11520
+  SICK/multiScan100/profiles/multiScan165S/SICK_multiScan165S_Profile01_20Hz_0p5deg.usd | (none) | states 1 | emitters 11520
+  SICK/multiScan100/profiles/multiScan166/SICK_multiScan166_Profile01_20Hz_0p125deg.usd | (none) | states 1 | emitters 10800
+  SICK/nanoScan3/SICK_nanoScan3.usd | (none) | states 1 | emitters 1651
+  SICK/nanoScan3/profiles/SICK_nanoScan3_Lidar.usd | (none) | states 1 | emitters 1651
+  SICK/picoScan100/SICK_picoScan100.usd | Product=picoScan120 | states 1 | emitters 2760
+  SICK/picoScan100/SICK_picoScan100.usd | Product=picoScan150Prime | states 1 | emitters 2760
+  SICK/picoScan100/SICK_picoScan100.usd | Product=picoScan150Pro | states 1 | emitters 2760
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile01_15Hz_0p5deg | states 1 | emitters 552
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile02_15Hz_0p33deg | states 1 | emitters 836
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile03_20Hz_0p1deg | states 1 | emitters 2760
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile04_20Hz_0p25deg | states 1 | emitters 1104
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile05_25Hz_0p25deg | states 1 | emitters 1104
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile06_30Hz_0p1deg | states 1 | emitters 2760
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile07_40Hz_0p25deg | states 1 | emitters 1104
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile08_50Hz_0p25deg | states 1 | emitters 1104
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile09_15Hz_0p05deg | states 1 | emitters 5520
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile10_40Hz_0p125deg | states 1 | emitters 2208
+  SICK/picoScan100/SICK_picoScan100.usd | Profile=Profile11_15Hz_1p0deg | states 1 | emitters 276
+  SICK/picoScan100/profiles/picoScan120/SICK_picoScan120_Profile03_20Hz_0p1deg.usd | (none) | states 1 | emitters 2760
+  SICK/picoScan100/profiles/picoScan150Core/SICK_picoScan150Core_Profile02_15Hz_0p33deg.usd | (none) | states 1 | emitters 836
+  SICK/picoScan100/profiles/picoScan150Core/SICK_picoScan150Core_Profile05_25Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Core/SICK_picoScan150Core_Profile11_15Hz_1p0deg.usd | (none) | states 1 | emitters 276
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile01_15Hz_0p5deg.usd | (none) | states 1 | emitters 552
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile02_15Hz_0p33deg.usd | (none) | states 1 | emitters 836
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile03_20Hz_0p1deg.usd | (none) | states 1 | emitters 2760
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile04_20Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile05_25Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile06_30Hz_0p1deg.usd | (none) | states 1 | emitters 2760
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile07_40Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile08_50Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile09_15Hz_0p05deg.usd | (none) | states 1 | emitters 5520
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile10_40Hz_0p125deg.usd | (none) | states 1 | emitters 2208
+  SICK/picoScan100/profiles/picoScan150Prime/SICK_picoScan150Prime_Profile11_15Hz_1p0deg.usd | (none) | states 1 | emitters 276
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile01_15Hz_0p5deg.usd | (none) | states 1 | emitters 552
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile02_15Hz_0p33deg.usd | (none) | states 1 | emitters 836
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile03_20Hz_0p1deg.usd | (none) | states 1 | emitters 2760
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile04_20Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile05_25Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile06_30Hz_0p1deg.usd | (none) | states 1 | emitters 2760
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile07_40Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile08_50Hz_0p25deg.usd | (none) | states 1 | emitters 1104
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile09_15Hz_0p05deg.usd | (none) | states 1 | emitters 5520
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile10_40Hz_0p125deg.usd | (none) | states 1 | emitters 2208
+  SICK/picoScan100/profiles/picoScan150Pro/SICK_picoScan150Pro_Profile11_15Hz_1p0deg.usd | (none) | states 1 | emitters 276
+
+  described in full: NVIDIA/Example_Solid_State.usda | (none) | /Example_Solid_State
+
+######## /Example_Solid_State  (type OmniLidar)
+=============list of applied schemas of omnilidar=========
+  OmniSensorGenericLidarCoreAPI
+  OmniSensorAPI
+  OmniSensorEncryptionAPI
+  OmniSensorGenericLidarCoreEmitterStateAPI:s001
+EmitterState schema: OmniSensorGenericLidarCoreEmitterStateAPI
+EmitterState instances: ['s001']
+Count (Q1): 1
+=====OmniSensorEncryptionAPI======
+  omni:sensor:encryption:params: Vt.UCharArray() (fallback)
+======EmitterStateAttributes (Grouped by Instance) + emitter count vs array length pass/fail========
+
+--- Instance: s001 (numberOfEmitters = 50000) ---
+  azimuthDeg               | float[]    | len= 50000 | [-50.0, -49.900001525878906, -49.79999923706055] | -50.0..50.0 | AUTHORED | len OK
+  bank                     | uint[]     | len= 50000 | [0, 0, 0] | 0..49 | AUTHORED | len OK
+  channelId                | uint[]     | len= 50000 | [1, 2, 3] | 1..50000 | AUTHORED | len OK
+  distanceCorrectionM      | float[]    | len= 50000 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  elevationDeg             | float[]    | len= 50000 | [-8.0, -8.0, -8.0] | -8.0..8.0 | AUTHORED | len OK
+  emitterPeakPowerW        | float[]    | len= 50000 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  fireTimeNs               | uint[]     | len= 50000 | [0, 1980, 3960] | 0..99000000 | AUTHORED | len OK
+  focalDistM               | float[]    | len= 50000 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  focalSlope               | float[]    | len= 50000 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  horOffsetM               | float[]    | len= 50000 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  isROIState               | bool       | single   | False | fallback
+  rangeId                  | uint[]     | len= 50000 | [0, 0, 0] | 0..0 | AUTHORED | len OK
+  roi                      | bool[]     | len=     0 | [] | - | fallback | empty (optional field)
+  vertOffsetM              | float[]    | len= 50000 | [0.0, 0.0, 0.0] | 0.0..0.0 | AUTHORED | len OK
+  state s001: PASS (every non-empty array has numberOfEmitters entries)
+
+====== prim-level settings (omni:sensor:Core:*, not per state) ======
+  accumulateOutputs                  bool       True AUTHORED
+  aspectRatio                        float      1.0 FALLBACK
+  azimuthErrorMean                   float      0.0 AUTHORED
+  azimuthErrorStd                    float      0.02500000037252903 AUTHORED
+  beamWaistHorM                      float      0.0020000000949949026 FALLBACK
+  beamWaistVerM                      float      0.0020000000949949026 FALLBACK
+  bitDepthResolution                 float      65536.0 FALLBACK
+  calibrationGain                    float      40.0 FALLBACK
+  customFrameOfReferenceTrafo        float[]    Vt.FloatArray(6, (0, 0, 0, 0, 0, 0)) FALLBACK
+  divergenceHorDeg                   float      0.0 FALLBACK
+  divergenceVerDeg                   float      0.0 FALLBACK
+  effectiveApertureSizeM             float      0.009999999776482582 FALLBACK
+  elementsCoordsType                 token      'SPHERICAL' FALLBACK
+  elevationErrorMean                 float      0.0 AUTHORED
+  elevationErrorStd                  float      0.02500000037252903 AUTHORED
+  emitterStatesFile                  string     '' FALLBACK
+  farRangeM                          float      200.0 AUTHORED
+  focusDistM                         float      0.05000000074505806 AUTHORED
+  instantLidar                       bool       False FALLBACK
+  intensityMappingDecoding           float[]    Vt.FloatArray() FALLBACK
+  intensityMappingEncoding           float[]    Vt.FloatArray() FALLBACK
+  intensityMappingType               token      'LINEAR' AUTHORED
+  intensityProcessing                token      'NORMALIZATION' AUTHORED
+  intensityScalePercent              float      255.0 FALLBACK
+  maxAzimuthROI                      float      400.0 FALLBACK
+  maxReturns                         uint       2 AUTHORED
+  minAzimuthROI                      float      400.0 FALLBACK
+  minDistBetweenEchosM               float      0.4000000059604645 FALLBACK
+  minReflectance                     float      0.10000000149011612 AUTHORED
+  minReflectionRangeM                float      200.0 FALLBACK
+  Msquared                           float      1.399999976158142 FALLBACK
+  nearRangeM                         float      1.0 AUTHORED
+  numberOfChannels                   uint       50000 AUTHORED
+  numberOfEmitters                   uint       50000 AUTHORED
+  numLines                           uint       50 AUTHORED
+  numRaysPerLine                     uint[]     Vt.UIntArray(50, (1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 10 ... AUTHORED
+  originErrorMean                    float[]    Vt.FloatArray(3, (0, 0, 0)) FALLBACK
+  originErrorStd                     float[]    Vt.FloatArray(3, (0, 0, 0)) FALLBACK
+  outputFrameOfReference             token      'SENSOR' FALLBACK
+  outputMotionCompensationState      token      'NONCOMPENSATED' FALLBACK
+  patternFiringRateHz                uint       10 AUTHORED
+  peakPowerW                         float      0.05999999865889549 AUTHORED
+  pixelPitch                         float      40.0 FALLBACK
+  pulseTimeNs                        uint       6 AUTHORED
+  quantumEfficiency                  float      0.8999999761581421 FALLBACK
+  rangeAccuracyM                     float      0.02500000037252903 AUTHORED
+  rangeCount                         uint       1 AUTHORED
+  rangeOffsetM                       float      0.0 FALLBACK
+  rangeResolutionM                   float      0.004000000189989805 AUTHORED
+  rangesMaxM                         float[]    Vt.FloatArray() FALLBACK
+  rangesMinM                         float[]    Vt.FloatArray() FALLBACK
+  rayType                            token      'IDEALIZED' AUTHORED
+  reflectionPowerFraction            float      0.5 FALLBACK
+  reportRateBaseHz                   uint       10 AUTHORED
+  rotationDirection                  token      'CW' AUTHORED
+  scanRateBaseHz                     uint       10 AUTHORED
+  scanType                           token      'SOLID_STATE' AUTHORED
+  skipDroppingInvalidPoints          bool       False AUTHORED
+  startAzimuthOffsetDeg              float      0.0 FALLBACK
+  stateResolutionStep                uint       1 AUTHORED
+  tiledSubSampling                   uint       0 FALLBACK
+  transmissionPowerFraction          float      1.0 FALLBACK
+  validEndAzimuthDeg                 float      360.0 FALLBACK
+  validStartAzimuthDeg               float      0.0 FALLBACK
+  waveLengthNm                       float      903.0 FALLBACK
+
+  Q3 settings:
+    emitterStatesFile                  string     '' FALLBACK
+    farRangeM                          float      200.0 AUTHORED
+    minReflectionRangeM                float      200.0 FALLBACK
+    nearRangeM                         float      1.0 AUTHORED
+    numberOfChannels                   uint       50000 AUTHORED
+    numberOfEmitters                   uint       50000 AUTHORED
+    patternFiringRateHz                uint       10 AUTHORED
+    reportRateBaseHz                   uint       10 AUTHORED
+    scanRateBaseHz                     uint       10 AUTHORED
+    scanType                           token      'SOLID_STATE' AUTHORED
+    stateResolutionStep                uint       1 AUTHORED
+
+====== Emitter-State Memory Budget ======
+States (instances) : 1
+numberOfEmitters   : 50000
+Total bytes        : 2,400,000 B
+Total MiB          : 2.288818 MiB  (budget ~5 MiB, forum figure)
+Bytes per emitter  : 48.00 B  (forum figure: 16)
+
+--- Per-Field Element Sizes (from b) ---
+  azimuthDeg           | dtype=float32    | 4 bytes/elem
+  bank                 | dtype=uint32     | 4 bytes/elem
+  channelId            | dtype=uint32     | 4 bytes/elem
+  distanceCorrectionM  | dtype=float32    | 4 bytes/elem
+  elevationDeg         | dtype=float32    | 4 bytes/elem
+  emitterPeakPowerW    | dtype=float32    | 4 bytes/elem
+  fireTimeNs           | dtype=uint32     | 4 bytes/elem
+  focalDistM           | dtype=float32    | 4 bytes/elem
+  focalSlope           | dtype=float32    | 4 bytes/elem
+  horOffsetM           | dtype=float32    | 4 bytes/elem
+  rangeId              | dtype=uint32     | 4 bytes/elem
+  vertOffsetM          | dtype=float32    | 4 bytes/elem
+
+====== emitterStatesFile: set on 0 of 281 profiles ======
+
+==================== SUMMARY for build_mid360_asset.py ====================
+[OS1] 1. schema token per state : OmniSensorGenericLidarCoreEmitterStateAPI:<state>   (instances: ['s001'], 1 in total)
+[OS1] 2. attribute name template: omni:sensor:Core:emitterState:<state>:azimuthDeg
+[OS1] 3. value types            : azimuthDeg=float[], bank=uint[], channelId=uint[], distanceCorrectionM=float[], elevationDeg=float[], emitterPeakPowerW=float[], fireTimeNs=uint[], focalDistM=float[], focalSlope=float[], horOffsetM=float[], isROIState=bool, rangeId=uint[], reportRateDiv=float[], roi=bool[], vertOffsetM=float[]
+[OS1] 4. authored prim settings : accumulateOutputs (bool), avgPowerW (float), azimuthErrorMean (float), azimuthErrorStd (float), elevationErrorMean (float), elevationErrorStd (float), farRangeM (float), intensityMappingType (token), intensityProcessing (token), maxReturns (uint), minReflectance (float), nearRangeM (float), numberOfChannels (uint), numberOfEmitters (uint), patternFiringRateHz (uint), pulseTimeNs (uint), rangeAccuracyM (float), rangeResolutionM (float), rayType (token), reportRateBaseHz (uint), rotationDirection (token), scanRateBaseHz (uint), scanType (token), skipDroppingInvalidPoints (bool)
+[OS1]    emitter data           : 5,120 B = 0.005 MiB
+[solid-state] 1. schema token per state : OmniSensorGenericLidarCoreEmitterStateAPI:<state>   (instances: ['s001'], 1 in total)
+[solid-state] 2. attribute name template: omni:sensor:Core:emitterState:<state>:azimuthDeg
+[solid-state] 3. value types            : azimuthDeg=float[], bank=uint[], channelId=uint[], distanceCorrectionM=float[], elevationDeg=float[], emitterPeakPowerW=float[], fireTimeNs=uint[], focalDistM=float[], focalSlope=float[], horOffsetM=float[], isROIState=bool, rangeId=uint[], roi=bool[], vertOffsetM=float[]
+[solid-state] 4. authored prim settings : accumulateOutputs (bool), azimuthErrorMean (float), azimuthErrorStd (float), elevationErrorMean (float), elevationErrorStd (float), farRangeM (float), focusDistM (float), intensityMappingType (token), intensityProcessing (token), maxReturns (uint), minReflectance (float), nearRangeM (float), numLines (uint), numRaysPerLine (uint[]), numberOfChannels (uint), numberOfEmitters (uint), patternFiringRateHz (uint), peakPowerW (float), pulseTimeNs (uint), rangeAccuracyM (float), rangeCount (uint), rangeResolutionM (float), rayType (token), reportRateBaseHz (uint), rotationDirection (token), scanRateBaseHz (uint), scanType (token), skipDroppingInvalidPoints (bool), stateResolutionStep (uint)
+[solid-state]    emitter data           : 2,400,000 B = 2.289 MiB
+5. emitterStatesFile: set on 0 of 281 shipped profiles

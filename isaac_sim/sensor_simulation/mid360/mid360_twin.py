@@ -18,10 +18,11 @@
 #   - The RTX lidar supports non-repetitive patterns natively through EMITTER STATES: an array
 #     of states, each a full list of emitters with REQUIRED fields azimuthDeg, elevationDeg,
 #     fireTimeNs, channelId (optional: bank, rangeId, offsets).
-#   - emitterStateCount = N states; stateResolutionStep = 1 -> frame 0 uses state 0, frame 1
+#   - N states (the forum's "emitterStateCount"; in 6.1 = the number of applied emitter-state
+#     schema instances, no attribute of that name); stateResolutionStep = 1 -> frame 0 uses state 0, frame 1
 #     state 1, ..., then it loops. So a measured pattern of N frames plays back exactly.
 #   - Settings on the prim (namespace omni:sensor:Core:): scanType SOLID_STATE, rayType
-#     IDEALIZED, numberOfEmitters = emitters per state, tickRate 10 (from 6.0, "multi-tick
+#     IDEALIZED, numberOfEmitters = emitters per state, tickRate 10 (6.1: scanRateBaseHz; from 6.0, "multi-tick
 #     rendering" really limits the sensor to 10 Hz; before 6.0 every RTX sensor rendered every
 #     sim frame -> 6x too many points at 60 Hz).
 #   - BUDGET: about 5 MiB per lidar prim ~= emitterStateCount x numberOfEmitters x 16 bytes.
@@ -133,10 +134,18 @@ def main_laptop(path):
 # 2. Open the barn, a static stand at the Go2 mount pose (as in rtx_lidar/).
 # 3. For each laser k in 0..3: an OmniLidar prim "Mid360_k" under the stand, with
 #    omni:sensor:Core:scanType SOLID_STATE, rayType IDEALIZED, numberOfEmitters = 5000,
-#    emitterStateCount = 40, stateResolutionStep = 1, tickRate 10, ranges 0.1..40 m, and its
-#    emitter states from mid360_emitter_states.npz[ :, k ]. FIND in 6.1: the exact attribute
-#    names and array layout for emitter states (print an OmniLidar prim's attributes, and
-#    look at a shipped SOLID_STATE profile for the pattern to copy).
+#    stateResolutionStep = 1, scanRateBaseHz = reportRateBaseHz = patternFiringRateHz = 10,
+#    nearRangeM 0.1, farRangeM 40, and its emitter states from mid360_emitter_states.npz[ :, k ].
+#    6.1 layout, read from the shipped assets (inspect_emitter_states.py, Dec 6):
+#    - there is no emitterStateCount and no tickRate attribute: the number of states IS the
+#      number of applied OmniSensorGenericLidarCoreEmitterStateAPI:sNNN instances, and the
+#      frame rate is scanRateBaseHz (Example_Solid_State: 10 / 10 / 10, as above);
+#    - per state: omni:sensor:Core:emitterState:sNNN:<field>, angles float[] (deg),
+#      fireTimeNs / channelId uint[]; every non-empty array has numberOfEmitters entries;
+#    - author ONLY azimuthDeg, elevationDeg, fireTimeNs, channelId (4 x 4 B = 16 B/emitter).
+#      Each optional array authored adds 4 B/emitter: all 12 = 48 B and 4 prims x 40 states
+#      would be 9.2 MiB per prim, over budget. Empty optional arrays are fine (OS1: bank,
+#      emitterPeakPowerW, rangeId are empty).
 # 4. Play; capture frames (rtx_lidar_probe.py's annotator); check per frame: 20,000 points total
 #    (4 x 5,000), elevation -7..52, per-point time 0..0.1 s, and coverage after 1 s ~84%
 #    (the same numbers this script printed for the pattern itself). Any difference = the
