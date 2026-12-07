@@ -78,6 +78,9 @@ asset, referenced from Isaac's content server.*
 
 ## urdf_import: the Go2, checked against NVIDIA's
 
+<img src="images/carter_scene.png" width="49%" alt="Carter imported from URDF: two drive wheels, chassis, lidar on top">
+<img src="images/go2_scene.png" width="49%" alt="Unitree Go2 imported from URDF, standing">
+
 [`carter_import.py`](urdf_import/carter_import.py) and [`go2_import.py`](urdf_import/go2_import.py)
 run the 6.1 URDF importer; [`compare_go2.py`](urdf_import/compare_go2.py) then reads joints,
 gains, mass and foot colliders of four Go2 models side by side
@@ -118,6 +121,8 @@ The measured cube runs **slightly ahead of** the formula, by an amount that grow
 integrator, whose position error is g·dt·t/2 (at t = 0.3 s, dt = 5 ms: 7.4 mm). A known-answer
 test that disagrees in a way you can derive is a pass; one that agrees perfectly would be
 suspicious.
+
+<img src="images/go2_barn_scene.png" width="85%" alt="The Go2 standing at the mapping start in the barn twin, feeder lines and drinker lines running down the aisle">
 
 [`go2_barn.py`](headless/go2_barn.py) opens the barn (`barn_sim.usda`, physics at 200 Hz),
 places the Go2 at the mapping start in its standing pose and steps 5 s
