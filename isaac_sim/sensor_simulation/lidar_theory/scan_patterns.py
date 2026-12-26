@@ -109,13 +109,23 @@ def load_csv(path, duration_s, rate_hz=MID360["rate_hz"]):
 # --- 2. Coverage: what fraction of the FOV has been hit at least once? -----------------------
 def coverage(az, el, el_min, el_max, cell_deg):
     """Split the FOV into cell_deg x cell_deg cells; return the fraction hit at least once."""
+    # 1. Calculate grid dimensions (number of columns and rows)
     n_az = int(round(360.0 / cell_deg))
     n_el = int(round((el_max - el_min) / cell_deg))
+
+    # 2. Convert every (az, el) angle pair into integer (column, row) grid indices.
+    #    np.clip keeps edge/out-of-bounds values inside [0, n - 1] to prevent IndexError.
     i = np.clip((az / cell_deg).astype(int), 0, n_az - 1)
     j = np.clip(((el - el_min) / cell_deg).astype(int), 0, n_el - 1)
+
+    # 3. Create a blank boolean grid (all False) and mark every hit cell as True.
+    #    Repeated hits to the same cell stay True, so each cell is counted at most once.
     hit = np.zeros((n_el, n_az), dtype=bool)
     hit[j, i] = True
+
+    # 4. Compute fraction of cells hit (True = 1, False = 0 -> mean = hits / total_cells).
     return hit.mean()
+
 
 
 def main():
