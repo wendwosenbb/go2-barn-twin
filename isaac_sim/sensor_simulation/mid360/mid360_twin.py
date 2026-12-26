@@ -105,7 +105,8 @@ def main_laptop(path):
     # azimuth spread inside a group varies (0 deg when the line is vertical, median ~4 deg).
     # Slots 0 and 3 are the line's ends (they reach the FOV limits), 1 and 2 the middle (stop
     # ~2-3 deg short): that's why the ranges below come in pairs. Each slot is a smooth track
-    # (~0.03 deg between its own firings vs ~1.4 deg between consecutive rows), so "row i ->
+    # (~1.24 deg between its own firings vs ~2.0 deg between consecutive rows, measured Dec 7;
+    # a real Mid-360 bag gives 1.27 deg and line == index % 4 for every point), so "row i ->
     # laser i % 4" follows the physical lasers: the 4 prims split the BUDGET, not the FOV.
     for k in range(LASERS):
         print(f"   laser {k}: elevation {e[k].min():6.2f}..{e[k].max():6.2f} deg")
